@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare – Sign In</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+
+    <div class="auth-bg">
+        <div class="auth-blob blob1"></div>
+        <div class="auth-blob blob2"></div>
+        <div class="auth-blob blob3"></div>
+    </div>
+
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <div class="auth-logo-icon">🧠</div>
+            <h1>MindCare</h1>
+            <p>Your Mental Health Companion</p>
+        </div>
+
+        <h2 class="auth-title">Welcome back</h2>
+        <p class="auth-subtitle">Sign in to continue your wellness journey</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="auth-alert auth-alert-{{ category }}">
+                    <span>{{ '✅' if category == 'success' else '⚠️' }}</span> {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="/login" class="auth-form">
+            <div class="auth-field">
+                <label for="username">Username</label>
+                <div class="auth-input-wrap">
+                    <span class="auth-input-icon">👤</span>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+                </div>
+            </div>
+
+            <div class="auth-field">
+                <label for="password">Password</label>
+                <div class="auth-input-wrap">
+                    <span class="auth-input-icon">🔒</span>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                    <button type="button" class="pw-toggle" onclick="togglePw('password', this)" aria-label="Show password">👁</button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-btn">Sign In →</button>
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account? <a href="/register">Create one free</a>
+        </p>
+
+    </div>
+
+    <script>
+        function togglePw(id, btn) {
+            const input = document.getElementById(id);
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.textContent = show ? '🙈' : '👁';
+        }
+    </script>
+</body>
+</html>

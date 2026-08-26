@@ -1,0 +1,7 @@
+# Flask (original app — kept as backup)
+flask
+flask-login
+werkzeug
+
+# Streamlit (new UI)
+streamlit

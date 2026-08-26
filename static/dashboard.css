@@ -1,0 +1,498 @@
+/* dashboard.css — sidebar app layout for MindCare */
+
+/* ── App shell ── */
+.app-body {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8f4f8 0%, #d6eaf8 50%, #e8daef 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2c3e50;
+    flex-direction: row;
+    align-items: stretch;
+    padding: 0;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #1a2340 0%, #2c3e6b 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.18);
+    transition: transform 0.3s ease;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 28px 20px 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-logo-icon { font-size: 1.7rem; }
+.sidebar-logo-text {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* ── Sidebar nav ── */
+.sidebar-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 12px;
+}
+
+.snav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.93rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.18s, color 0.18s;
+    width: 100%;
+}
+
+.snav-item:hover {
+    background: rgba(255,255,255,0.10);
+    color: #fff;
+}
+
+.snav-item.active {
+    background: linear-gradient(135deg, rgba(41,128,185,0.45), rgba(108,52,131,0.45));
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(41,128,185,0.18);
+}
+
+.snav-icon { font-size: 1.1rem; }
+.snav-label { font-size: 0.92rem; }
+
+/* ── Sidebar user block ── */
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 14px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a29bfe, #fd79a8);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-user-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar-username {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-role {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.45);
+}
+
+.sidebar-logout {
+    font-size: 1.1rem;
+    color: rgba(255,100,100,0.75);
+    text-decoration: none;
+    padding: 4px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+    flex-shrink: 0;
+}
+
+.sidebar-logout:hover {
+    color: #ff7675;
+    background: rgba(255,100,100,0.12);
+}
+
+/* ── Main content area ── */
+.app-main {
+    margin-left: 220px;
+    flex: 1;
+    min-height: 100vh;
+    padding: 32px 32px 48px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── View panels ── */
+.view-panel {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: fadeSlideIn 0.25s ease;
+}
+
+.view-panel.hidden { display: none; }
+
+/* ── Panel header ── */
+.panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 4px;
+}
+
+.panel-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.panel-header p {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-top: 4px;
+}
+
+.refresh-btn {
+    padding: 9px 20px;
+    background: linear-gradient(135deg, #2980b9, #6c3483);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(41,128,185,0.25);
+    white-space: nowrap;
+}
+
+.refresh-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(41,128,185,0.35);
+}
+
+/* ── Chat wrap ── */
+.chat-wrap {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 40px rgba(44,62,80,0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 500px;
+}
+
+/* ── Greeting card ── */
+.greeting-card {
+    background: linear-gradient(135deg, #2980b9, #6c3483);
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(41,128,185,0.25);
+}
+
+.greeting-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.greeting-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.greeting-left h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.greeting-left p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.75);
+    margin-top: 3px;
+}
+
+.greeting-date {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.70);
+    text-align: right;
+}
+
+/* ── Dash two-column row ── */
+.dash-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.dash-half { min-width: 0; }
+
+/* ── Mood ring ── */
+.mood-ring-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+.mood-ring {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(#6c3483 0%, #2980b9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(108,52,131,0.25);
+    transition: background 0.6s ease;
+}
+
+.mood-ring-inner {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.mood-ring-emoji { font-size: 1.8rem; line-height: 1; }
+.mood-ring-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #6c3483;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mood-ring-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+
+/* ── Week chart ── */
+.week-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 100px;
+    padding-top: 10px;
+}
+
+.week-bar-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.week-bar {
+    width: 100%;
+    background: linear-gradient(180deg, #2980b9, #6c3483);
+    border-radius: 6px 6px 0 0;
+    min-height: 4px;
+    transition: height 0.5s ease;
+}
+
+.week-bar-label {
+    font-size: 0.72rem;
+    color: #95a5a6;
+    font-weight: 600;
+}
+
+.week-bar-count {
+    font-size: 0.7rem;
+    color: #7f8c8d;
+}
+
+/* ── Quick actions ── */
+.quick-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+}
+
+.qa-btn {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    white-space: nowrap;
+}
+
+.qa-btn:hover { transform: translateY(-2px); }
+
+.qa-chat    { background: linear-gradient(135deg,#2980b9,#6c3483); color:#fff; box-shadow:0 4px 14px rgba(41,128,185,0.28); }
+.qa-relax   { background: linear-gradient(135deg,#1e8449,#27ae60); color:#fff; box-shadow:0 4px 14px rgba(30,132,73,0.28); }
+.qa-history { background: linear-gradient(135deg,#7f8c8d,#5d6d7e); color:#fff; box-shadow:0 4px 14px rgba(93,109,126,0.22); }
+
+/* ── History search ── */
+.history-controls input {
+    padding: 9px 16px;
+    border: 1.5px solid #a9cce3;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    color: #2c3e50;
+    background: #f4f9fd;
+    outline: none;
+    width: 220px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.history-controls input:focus {
+    border-color: #2980b9;
+    box-shadow: 0 0 0 3px rgba(41,128,185,0.12);
+}
+
+/* ── Relax view layout ── */
+#view-relax {
+    align-items: center;
+    max-width: 560px;
+}
+
+/* ── Mobile top bar (hidden on desktop) ── */
+.mobile-topbar {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 54px;
+    background: linear-gradient(135deg, #1a2340, #2c3e6b);
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 200;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+.mobile-menu-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.mobile-brand {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.mobile-logout {
+    font-size: 1.1rem;
+    color: rgba(255,100,100,0.8);
+    text-decoration: none;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 99;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .app-body { flex-direction: column; }
+
+    .sidebar {
+        transform: translateX(-100%);
+        top: 54px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.open { display: block; }
+
+    .mobile-topbar { display: flex; }
+
+    .app-main {
+        margin-left: 0;
+        padding: 70px 16px 40px;
+    }
+
+    .dash-row { grid-template-columns: 1fr; }
+
+    .view-panel { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .app-main { padding: 66px 10px 32px; }
+    .panel-header h2 { font-size: 1.2rem; }
+    .quick-actions { gap: 8px; }
+    .qa-btn { padding: 9px 16px; font-size: 0.82rem; }
+    .week-chart { height: 80px; gap: 6px; }
+}

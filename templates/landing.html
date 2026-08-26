@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare – Mental Health Companion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+</head>
+<body class="landing-body">
+
+    <!-- Animated background -->
+    <div class="land-bg">
+        <div class="land-blob lb1"></div>
+        <div class="land-blob lb2"></div>
+        <div class="land-blob lb3"></div>
+        <div class="land-particles" id="particles"></div>
+    </div>
+
+    <!-- ── NAVBAR ── -->
+    <nav class="land-nav">
+        <div class="land-nav-inner">
+            <div class="land-brand">
+                <span class="land-brand-icon">🧠</span>
+                <span class="land-brand-name">MindCare</span>
+            </div>
+            <div class="land-nav-links">
+                <a href="#features">Features</a>
+                <a href="#how">How it works</a>
+                <a href="#testimonials">Stories</a>
+            </div>
+            <div class="land-nav-cta">
+                <a href="/login"    class="land-btn-ghost">Sign In</a>
+                <a href="/register" class="land-btn-solid">Get Started Free</a>
+            </div>
+            <button class="land-hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+        </div>
+        <!-- Mobile menu -->
+        <div class="land-mobile-menu" id="mobileMenu">
+            <a href="#features" onclick="closeMobile()">Features</a>
+            <a href="#how"      onclick="closeMobile()">How it works</a>
+            <a href="#testimonials" onclick="closeMobile()">Stories</a>
+            <a href="/login"    class="land-btn-ghost">Sign In</a>
+            <a href="/register" class="land-btn-solid">Get Started Free</a>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="land-hero">
+        <div class="land-hero-badge">
+            <span class="badge-dot"></span> AI-Powered Mental Wellness
+        </div>
+        <h1 class="land-hero-title">
+            Your mind deserves<br>
+            <span class="land-gradient-text">a safe space</span>
+        </h1>
+        <p class="land-hero-sub">
+            MindCare listens, understands your emotions, and responds with empathy —
+            available 24/7, completely private.
+        </p>
+        <div class="land-hero-actions">
+            <a href="/register" class="land-cta-primary">
+                Start for Free <span class="cta-arrow">→</span>
+            </a>
+            <a href="#how" class="land-cta-secondary">See how it works</a>
+        </div>
+        <div class="land-hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-num">24/7</span>
+                <span class="hero-stat-label">Always Available</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-num">100%</span>
+                <span class="hero-stat-label">Private & Secure</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-num">AI</span>
+                <span class="hero-stat-label">Emotion Analysis</span>
+            </div>
+        </div>
+
+        <!-- Floating chat preview -->
+        <div class="land-chat-preview">
+            <div class="preview-header">
+                <div class="preview-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="preview-title">🧠 MindCare Chat</span>
+            </div>
+            <div class="preview-body">
+                <div class="preview-msg bot">Hello! 👋 I'm here to listen. How are you feeling today?</div>
+                <div class="preview-msg user">I've been feeling really anxious lately...</div>
+                <div class="preview-msg bot">I hear you. Anxiety can feel overwhelming. Let's talk about it — you're not alone. 💙</div>
+                <div class="preview-typing">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FEATURES ── -->
+    <section class="land-section" id="features">
+        <div class="land-section-inner">
+            <div class="land-section-label">What we offer</div>
+            <h2 class="land-section-title">Everything you need for mental wellness</h2>
+            <p class="land-section-sub">Powerful tools designed with compassion and privacy at the core.</p>
+
+            <div class="land-features-grid">
+
+                <div class="land-feature-card fc-purple">
+                    <div class="fc-icon">🤖</div>
+                    <h3>AI Companion</h3>
+                    <p>An empathetic AI that understands your emotions and responds with care, any time of day.</p>
+                </div>
+
+                <div class="land-feature-card fc-blue">
+                    <div class="fc-icon">📊</div>
+                    <h3>Mood Dashboard</h3>
+                    <p>Visualise your emotional patterns over time with beautiful, easy-to-read wellness charts.</p>
+                </div>
+
+                <div class="land-feature-card fc-teal">
+                    <div class="fc-icon">🧘</div>
+                    <h3>Breathing Exercises</h3>
+                    <p>Guided breathing sessions to calm anxiety and bring you back to the present moment.</p>
+                </div>
+
+                <div class="land-feature-card fc-green">
+                    <div class="fc-icon">🔒</div>
+                    <h3>100% Private</h3>
+                    <p>Your conversations are yours alone. We never share or sell your personal data.</p>
+                </div>
+
+                <div class="land-feature-card fc-pink">
+                    <div class="fc-icon">🚨</div>
+                    <h3>Crisis Detection</h3>
+                    <p>Smart safety checks that recognise distress signals and provide immediate support resources.</p>
+                </div>
+
+                <div class="land-feature-card fc-orange">
+                    <div class="fc-icon">📜</div>
+                    <h3>Chat History</h3>
+                    <p>Review past conversations to track your progress and reflect on your wellness journey.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── HOW IT WORKS ── -->
+    <section class="land-section land-how" id="how">
+        <div class="land-section-inner">
+            <div class="land-section-label">Simple process</div>
+            <h2 class="land-section-title">Start feeling better in 3 steps</h2>
+
+            <div class="land-steps">
+                <div class="land-step">
+                    <div class="step-num">01</div>
+                    <div class="step-icon">✍️</div>
+                    <h3>Create your account</h3>
+                    <p>Sign up for free in seconds — no credit card, no commitments.</p>
+                </div>
+                <div class="land-step-arrow">→</div>
+                <div class="land-step">
+                    <div class="step-num">02</div>
+                    <div class="step-icon">💬</div>
+                    <h3>Share how you feel</h3>
+                    <p>Type freely. MindCare listens without judgement and analyses your mood.</p>
+                </div>
+                <div class="land-step-arrow">→</div>
+                <div class="land-step">
+                    <div class="step-num">03</div>
+                    <div class="step-icon">🌱</div>
+                    <h3>Grow & track progress</h3>
+                    <p>Use your dashboard to see emotional trends and celebrate your growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section class="land-section" id="testimonials">
+        <div class="land-section-inner">
+            <div class="land-section-label">Real stories</div>
+            <h2 class="land-section-title">People who found their calm</h2>
+
+            <div class="land-testimonials">
+
+                <div class="land-tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <p>"MindCare helped me recognise my anxiety patterns. The breathing exercises are a game changer."</p>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar" style="background:linear-gradient(135deg,#a29bfe,#6c5ce7)">S</div>
+                        <div>
+                            <strong>Sarah K.</strong>
+                            <span>Student</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="land-tcard tcard-featured">
+                    <div class="tcard-stars">★★★★★</div>
+                    <p>"I was sceptical at first, but talking to MindCare every evening genuinely improved my mood. It feels like it truly listens."</p>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar" style="background:linear-gradient(135deg,#fd79a8,#e84393)">M</div>
+                        <div>
+                            <strong>Marcus T.</strong>
+                            <span>Software Engineer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="land-tcard">
+                    <div class="tcard-stars">★★★★★</div>
+                    <p>"The mood dashboard showed me I was consistently low on Mondays. Small insight, big change in my routine."</p>
+                    <div class="tcard-author">
+                        <div class="tcard-avatar" style="background:linear-gradient(135deg,#55efc4,#00b894)">A</div>
+                        <div>
+                            <strong>Aisha R.</strong>
+                            <span>Teacher</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CTA BANNER ── -->
+    <section class="land-cta-banner">
+        <div class="land-cta-banner-inner">
+            <h2>Ready to start your wellness journey?</h2>
+            <p>Join MindCare today — free, private, and always here for you.</p>
+            <a href="/register" class="land-cta-primary large">
+                Create Free Account <span class="cta-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="land-footer">
+        <div class="land-footer-inner">
+            <div class="land-brand">
+                <span class="land-brand-icon">🧠</span>
+                <span class="land-brand-name">MindCare</span>
+            </div>
+            <p class="land-footer-note">
+                MindCare is a wellness support tool, not a substitute for professional mental health care.
+                If you are in crisis, please contact a qualified professional or emergency services.
+            </p>
+            <div class="land-footer-links">
+                <a href="/login">Sign In</a>
+                <a href="/register">Register</a>
+            </div>
+            <p class="land-footer-copy">© 2025 MindCare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu
+        const hamburger   = document.getElementById('hamburger');
+        const mobileMenu  = document.getElementById('mobileMenu');
+        hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+        function closeMobile() { mobileMenu.classList.remove('open'); }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Floating particles
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 22; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.cssText = `
+                left:${Math.random()*100}%;
+                top:${Math.random()*100}%;
+                width:${4 + Math.random()*6}px;
+                height:${4 + Math.random()*6}px;
+                animation-delay:${Math.random()*8}s;
+                animation-duration:${6 + Math.random()*8}s;
+                opacity:${0.15 + Math.random()*0.25};
+            `;
+            container.appendChild(p);
+        }
+
+        // Scroll-reveal animation
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.land-feature-card, .land-step, .land-tcard, .land-cta-banner-inner')
+                .forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

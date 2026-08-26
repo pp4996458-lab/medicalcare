@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare – Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body class="app-body">
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+        <span class="sidebar-logo-icon">🧠</span>
+        <span class="sidebar-logo-text">MindCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <button class="snav-item active" id="nav-chat"      onclick="showView('chat')">
+            <span class="snav-icon">💬</span><span class="snav-label">Chat</span>
+        </button>
+        <button class="snav-item" id="nav-dashboard" onclick="showView('dashboard')">
+            <span class="snav-icon">📊</span><span class="snav-label">Dashboard</span>
+        </button>
+        <button class="snav-item" id="nav-history"   onclick="showView('history')">
+            <span class="snav-icon">📜</span><span class="snav-label">History</span>
+        </button>
+        <button class="snav-item" id="nav-relax"     onclick="showView('relax')">
+            <span class="snav-icon">🧘</span><span class="snav-label">Relax</span>
+        </button>
+    </nav>
+
+    <div class="sidebar-user">
+        <div class="sidebar-avatar">{{ session.get('username','U')[0].upper() }}</div>
+        <div class="sidebar-user-info">
+            <span class="sidebar-username">{{ session.get('username','User') }}</span>
+            <span class="sidebar-role">Wellness Member</span>
+        </div>
+        <a href="/logout" class="sidebar-logout" title="Sign Out">⏻</a>
+    </div>
+</aside>
+
+<!-- Mobile top bar -->
+<div class="mobile-topbar">
+    <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleSidebar()">☰</button>
+    <span class="mobile-brand">🧠 MindCare</span>
+    <a href="/logout" class="mobile-logout">⏻</a>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- ══════════════ MAIN CONTENT ══════════════ -->
+<div class="app-main">
+
+    <!-- ══ CHAT VIEW ══ -->
+    <div class="view-panel" id="view-chat">
+        <div class="panel-header">
+            <div>
+                <h2>💬 Chat with MindCare</h2>
+                <p>Share how you're feeling — I'm here to listen.</p>
+            </div>
+        </div>
+        <div class="chat-wrap">
+            <div id="chat-box">
+                <div class="message bot-message">
+                    Hello <strong>{{ session.get('username','there') }}</strong>! 👋 I'm MindCare. How are you feeling today?
+                </div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="message-input" placeholder="Type how you're feeling…" autocomplete="off"/>
+                <button id="send-btn" onclick="sendMessage()">Send ➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ DASHBOARD VIEW ══ -->
+    <div class="view-panel hidden" id="view-dashboard">
+        <div class="panel-header">
+            <div>
+                <h2>📊 Wellness Dashboard</h2>
+                <p>Your emotional overview — not a clinical assessment.</p>
+            </div>
+            <button class="refresh-btn" onclick="loadDashboard()">↻ Refresh</button>
+        </div>
+
+        <!-- Greeting card -->
+        <div class="greeting-card" id="greeting-card">
+            <div class="greeting-left">
+                <div class="greeting-avatar">{{ session.get('username','U')[0].upper() }}</div>
+                <div>
+                    <h3 id="greeting-text">Good day, {{ session.get('username','there') }}! 👋</h3>
+                    <p id="greeting-sub">Loading your wellness summary…</p>
+                </div>
+            </div>
+            <div class="greeting-date" id="greeting-date"></div>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="stats-grid" id="dashboard-stats"></div>
+
+        <!-- Two-column row: mood ring + bar chart -->
+        <div class="dash-row">
+            <div class="dashboard-section dash-half">
+                <h3 class="section-title">🎯 Mood Ring</h3>
+                <p class="section-note">Your dominant emotional state</p>
+                <div class="mood-ring-wrap" id="mood-ring-wrap">
+                    <div class="mood-ring" id="mood-ring">
+                        <div class="mood-ring-inner">
+                            <span class="mood-ring-emoji" id="mood-ring-emoji">😶</span>
+                            <span class="mood-ring-label" id="mood-ring-label">—</span>
+                        </div>
+                    </div>
+                    <div class="mood-ring-legend" id="mood-ring-legend"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-section dash-half">
+                <h3 class="section-title">📈 Sentiment Distribution</h3>
+                <p class="section-note">Conversation mood trends</p>
+                <div id="sentiment-chart" class="sentiment-chart"></div>
+            </div>
+        </div>
+
+        <!-- Weekly activity heatmap -->
+        <div class="dashboard-section">
+            <h3 class="section-title">🗓️ Weekly Activity</h3>
+            <p class="section-note">Conversations per day this week</p>
+            <div class="week-chart" id="week-chart"></div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="dashboard-section">
+            <h3 class="section-title">⚡ Quick Actions</h3>
+            <div class="quick-actions">
+                <button class="qa-btn qa-chat"    onclick="showView('chat')">💬 Start Chatting</button>
+                <button class="qa-btn qa-relax"   onclick="showView('relax')">🧘 Breathing Exercise</button>
+                <button class="qa-btn qa-history" onclick="showView('history')">📜 View History</button>
+            </div>
+        </div>
+
+        <!-- Recent moods table -->
+        <div class="dashboard-section">
+            <h3 class="section-title">🕐 Recent Mood Estimates</h3>
+            <p class="section-note">Latest 10 conversations, newest first</p>
+            <div id="recent-moods"></div>
+        </div>
+    </div>
+
+    <!-- ══ HISTORY VIEW ══ -->
+    <div class="view-panel hidden" id="view-history">
+        <div class="panel-header">
+            <div>
+                <h2>📜 Chat History</h2>
+                <p>All your past conversations with MindCare.</p>
+            </div>
+            <div class="history-controls">
+                <input type="text" id="history-search" placeholder="🔍 Search…" oninput="filterHistory()" />
+            </div>
+        </div>
+        <div id="history-content"></div>
+    </div>
+
+    <!-- ══ RELAX VIEW ══ -->
+    <div class="view-panel hidden" id="view-relax">
+        <div class="panel-header">
+            <div>
+                <h2>🧘 Relax &amp; Breathe</h2>
+                <p>A simple guided breathing exercise to calm your mind.</p>
+            </div>
+        </div>
+
+        <div class="relax-disclaimer">
+            <span class="relax-disclaimer-icon">ℹ️</span>
+            This is a relaxation exercise, not medical treatment. Stop if uncomfortable.
+        </div>
+
+        <div class="breath-pattern-info">
+            <span class="pattern-chip inhale-chip">Breathe In &nbsp;4s</span>
+            <span class="pattern-chip hold-chip">Hold &nbsp;4s</span>
+            <span class="pattern-chip exhale-chip">Breathe Out &nbsp;6s</span>
+        </div>
+
+        <div class="breath-stage">
+            <div class="breath-ring" id="breath-ring">
+                <div class="breath-circle" id="breath-circle">
+                    <span class="breath-emoji" id="breath-emoji">🌿</span>
+                </div>
+            </div>
+            <p class="breath-phase" id="breath-phase">Press Start to begin</p>
+            <p class="breath-countdown" id="breath-countdown">&nbsp;</p>
+        </div>
+
+        <div class="breath-controls">
+            <button class="breath-btn btn-start" id="btn-start" onclick="startBreathing()">▶ Start</button>
+            <button class="breath-btn btn-pause" id="btn-pause" onclick="pauseBreathing()" disabled>⏸ Pause</button>
+            <button class="breath-btn btn-reset" id="btn-reset" onclick="resetBreathing()" disabled>↺ Reset</button>
+        </div>
+        <p class="breath-cycles" id="breath-cycles">Completed cycles: 0</p>
+    </div>
+
+</div><!-- /app-main -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
